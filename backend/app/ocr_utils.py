@@ -5,6 +5,7 @@ import numpy as np
 import re
 from dateutil import parser
 from typing import Dict, Any, List
+import fitz  # PyMuPDF
 
 def read_image_bytes_to_pil(file_bytes) -> Image.Image:
     nparr = np.frombuffer(file_bytes, np.uint8)
@@ -82,3 +83,19 @@ def extract_payment_method(text: str) -> str:
     if m:
         return f"Card ending {m.group(1)}"
     return None
+
+def pdf_bytes_to_images(file_bytes: bytes, zoom: float = 2.0) -> List[Image.Image]:
+    """Convert PDF bytes to a list of PIL Images using PyMuPDF.
+    zoom=2.0 roughly targets ~144 DPI (72 * 2). Increase for higher resolution.
+    """
+    images: List[Image.Image] = []
+    with fitz.open(stream=file_bytes, filetype="pdf") as doc:
+        mat = fitz.Matrix(zoom, zoom)
+        for page in doc:
+            pix = page.get_pixmap(matrix=mat, alpha=False)
+            mode = "RGB" if not pix.alpha else "RGBA"
+            img = Image.frombytes(mode, (pix.width, pix.height), pix.samples)
+            if img.mode != "RGB":
+                img = img.convert("RGB")
+            images.append(img)
+    return images

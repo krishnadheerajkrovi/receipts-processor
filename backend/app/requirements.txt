@@ -11,3 +11,4 @@ python-dateutil
 pandas
 python-dotenv
 requests
+PyMuPDF

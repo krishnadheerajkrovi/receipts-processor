@@ -1,7 +1,7 @@
 import os
 from fastapi import FastAPI, UploadFile, File, HTTPException, Depends, Query, Form
 from fastapi.responses import JSONResponse
-from ocr_utils import read_image_bytes_to_pil, perform_ocr, extract_total, extract_date, extract_vendor, extract_payment_method
+from ocr_utils import read_image_bytes_to_pil, perform_ocr, extract_total, extract_date, extract_vendor, extract_payment_method, pdf_bytes_to_images
 from categorizer import Categorizer
 from database import Base, engine, get_db
 import crud, models
@@ -32,12 +32,22 @@ async def upload_receipt(
     db: Session = Depends(get_db)
 ):
     contents = await file.read()
-    try:
-        pil = read_image_bytes_to_pil(contents)
-    except Exception as e:
-        raise HTTPException(status_code=400, detail=f"Invalid image: {e}")
-
-    text = perform_ocr(pil)
+    # Determine if file is a PDF; if so, OCR all pages; otherwise treat as image
+    text = None
+    content_type = getattr(file, "content_type", None)
+    if (content_type and content_type.lower() == "application/pdf") or (file.filename and file.filename.lower().endswith(".pdf")):
+        try:
+            images = pdf_bytes_to_images(contents)
+            page_texts = [perform_ocr(img) for img in images]
+            text = "\n\n".join(page_texts)
+        except Exception as e:
+            raise HTTPException(status_code=400, detail=f"Failed to process PDF: {e}")
+    else:
+        try:
+            pil = read_image_bytes_to_pil(contents)
+        except Exception as e:
+            raise HTTPException(status_code=400, detail=f"Invalid image: {e}")
+        text = perform_ocr(pil)
     
     # Determine whether to use LLM: override env flag if form field provided
     use_llm_flag = USE_LLM

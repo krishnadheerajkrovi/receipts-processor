@@ -11,16 +11,19 @@ st.set_page_config(page_title="Receipt Processor", layout="wide")
 st.title("Receipt Processor — Upload & Dashboard")
 
 st.sidebar.header("Upload Receipt")
-uploaded = st.sidebar.file_uploader("Upload receipt image", type=["png","jpg","jpeg","tiff"])
+uploaded = st.sidebar.file_uploader("Upload receipt (image or PDF)", type=["png","jpg","jpeg","tiff","pdf"])
 
-use_llm = st.toggle("Use Smart Mode (OCR + LLM)", value=False)  # 
+use_llm = st.toggle("Use Smart Mode (OCR + LLM)", value=False)  
 
 if uploaded:
-    # Preview image
-    try:
-        st.image(Image.open(BytesIO(uploaded.getvalue())), caption="Preview", use_column_width=True)
-    except Exception:
-        pass
+    # Preview image (if not PDF); otherwise show a note
+    if uploaded.type and uploaded.type.lower() == "application/pdf":
+        st.info("PDF uploaded. The backend will OCR all pages. Preview not shown here.")
+    else:
+        try:
+            st.image(Image.open(BytesIO(uploaded.getvalue())), caption="Preview", use_column_width=True)
+        except Exception:
+            pass
 
     if st.button("Process Receipt"):
         files = {"file": (uploaded.name, uploaded.getvalue(), uploaded.type)}
