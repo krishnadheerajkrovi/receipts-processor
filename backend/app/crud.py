@@ -1,5 +1,5 @@
 from sqlalchemy.orm import Session
-from . import models
+import models
 from typing import Dict, Any, List
 
 def create_receipt(db: Session, data: Dict[str, Any]):

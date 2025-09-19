@@ -10,3 +10,4 @@ opencv-python-headless
 python-dateutil
 pandas
 python-dotenv
+requests

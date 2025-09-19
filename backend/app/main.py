@@ -1,14 +1,17 @@
 import os
-from fastapi import FastAPI, UploadFile, File, HTTPException, Depends, Query
+from fastapi import FastAPI, UploadFile, File, HTTPException, Depends, Query, Form
 from fastapi.responses import JSONResponse
-from .ocr_utils import read_image_bytes_to_pil, perform_ocr, extract_total, extract_date, extract_vendor, extract_payment_method
-from .categorizer import Categorizer
-from .database import Base, engine, get_db
-from . import crud, models
+from ocr_utils import read_image_bytes_to_pil, perform_ocr, extract_total, extract_date, extract_vendor, extract_payment_method
+from categorizer import Categorizer
+from database import Base, engine, get_db
+import crud, models
 from sqlalchemy.orm import Session
 from typing import List, Optional
 import shutil
 import uuid
+from llm_utils import extract_with_llm
+
+USE_LLM = os.getenv("USE_LLM", "false").lower() == "true"
 
 # create DB tables
 Base.metadata.create_all(bind=engine)
@@ -23,7 +26,11 @@ UPLOAD_DIR = "/app/uploads"
 os.makedirs(UPLOAD_DIR, exist_ok=True)
 
 @app.post("/upload", summary="Upload receipt image and parse")
-async def upload_receipt(file: UploadFile = File(...), db: Session = Depends(get_db)):
+async def upload_receipt(
+    file: UploadFile = File(...),
+    use_llm: Optional[str] = Form(None),
+    db: Session = Depends(get_db)
+):
     contents = await file.read()
     try:
         pil = read_image_bytes_to_pil(contents)
@@ -31,10 +38,30 @@ async def upload_receipt(file: UploadFile = File(...), db: Session = Depends(get
         raise HTTPException(status_code=400, detail=f"Invalid image: {e}")
 
     text = perform_ocr(pil)
-    total = extract_total(text)
-    date = extract_date(text)
-    vendor = extract_vendor(text)
-    payment = extract_payment_method(text)
+    
+    # Determine whether to use LLM: override env flag if form field provided
+    use_llm_flag = USE_LLM
+    if use_llm is not None:
+        try:
+            use_llm_flag = str(use_llm).lower() in ("true", "1", "yes", "y", "on")
+        except Exception:
+            use_llm_flag = USE_LLM
+
+    if use_llm_flag:
+        parsed = extract_with_llm(text)
+        vendor = parsed.get("vendor")
+        date = parsed.get("date")
+        total = parsed.get("total")
+        payment = parsed.get("payment")
+        categories = parsed.get("categories")
+        items = parsed.get("items")
+    else:
+        vendor = extract_vendor(text)
+        date = extract_date(text)
+        total = extract_total(text)
+        payment = extract_payment_method(text)
+        categories = categorizer.categorize_text(text)
+        items = None
 
     # naive split into lines for item-level categorization
     lines = [l.strip() for l in text.splitlines() if l.strip()]

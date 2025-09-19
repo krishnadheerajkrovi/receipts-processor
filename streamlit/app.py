@@ -12,20 +12,30 @@ st.title("Receipt Processor — Upload & Dashboard")
 
 st.sidebar.header("Upload Receipt")
 uploaded = st.sidebar.file_uploader("Upload receipt image", type=["png","jpg","jpeg","tiff"])
+
+use_llm = st.toggle("Use Smart Mode (OCR + LLM)", value=False)  # 
+
 if uploaded:
-    st.sidebar.write("Uploading to backend...")
-    files = {"file": (uploaded.name, uploaded.getvalue(), uploaded.type)}
+    # Preview image
     try:
-        resp = requests.post(f"{BACKEND_URL}/upload", files=files)
-        if resp.status_code == 200:
-            data = resp.json()
-            st.sidebar.success("Uploaded and processed!")
-            st.sidebar.json(data)
-            st.image(Image.open(BytesIO(uploaded.getvalue())), caption="Uploaded receipt", use_column_width=True)
-        else:
-            st.sidebar.error(f"Upload failed: {resp.text}")
-    except Exception as e:
-        st.sidebar.error(f"Error contacting backend: {e}")
+        st.image(Image.open(BytesIO(uploaded.getvalue())), caption="Preview", use_column_width=True)
+    except Exception:
+        pass
+
+    if st.button("Process Receipt"):
+        files = {"file": (uploaded.name, uploaded.getvalue(), uploaded.type)}
+        data = {"use_llm": str(use_llm).lower()}
+        with st.spinner("Processing..."):
+            try:
+                resp = requests.post(f"{BACKEND_URL}/upload", files=files, data=data, timeout=120)
+                if resp.status_code == 200:
+                    result = resp.json()
+                    st.success(f"Receipt processed with {'LLM' if use_llm else 'OCR-only'} mode ")
+                    st.json(result)
+                else:
+                    st.error(f"Error: {resp.text}")
+            except Exception as e:
+                st.error(f"Error contacting backend: {e}")
 
 st.sidebar.markdown("---")
 st.sidebar.header("Filters")
