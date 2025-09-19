@@ -1,0 +1,245 @@
+2025-09-19 08:32:24,295 INFO llm_utils LLM request start | model=mistral | prompt_chars=758
+2025-09-19 08:37:24,297 ERROR llm_utils LLM request timed out | model=mistral | timeout_s=300.0
+2025-09-19 08:40:11,584 INFO llm_utils LLM request start | model=mistral | prompt_chars=758
+2025-09-19 08:41:51,016 WARNING llm_utils LLM JSON parse failed; returning raw response
+2025-09-19 08:41:51,016 INFO llm_utils LLM request done | model=mistral | latency_ms=99432
+2025-09-19 08:47:08,917 INFO llm_utils LLM request start | model=mistral | prompt_chars=758
+2025-09-19 08:52:08,930 ERROR llm_utils LLM request timed out | model=mistral | timeout_s=300.0
+2025-09-19 08:52:08,940 INFO llm_utils LLM retry with higher num_predict=256
+2025-09-19 08:52:08,949 INFO llm_utils LLM request start | model=mistral | prompt_chars=758
+2025-09-19 08:57:25,266 INFO llm_utils LLM request start | model=llama3.2:3b | prompt_chars=758
+2025-09-19 08:57:25,269 ERROR llm_utils LLM request failed: 404 Client Error: Not Found for url: http://ollama:11434/api/generate
+Traceback (most recent call last):
+  File "/app/llm_utils.py", line 34, in ask_llm
+    resp.raise_for_status()
+  File "/usr/local/lib/python3.11/site-packages/requests/models.py", line 1026, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 404 Client Error: Not Found for url: http://ollama:11434/api/generate
+2025-09-19 08:57:25,270 INFO llm_utils LLM retry with higher num_predict=256
+2025-09-19 08:57:25,270 INFO llm_utils LLM request start | model=llama3.2:3b | prompt_chars=758
+2025-09-19 08:57:25,271 ERROR llm_utils LLM request failed: 404 Client Error: Not Found for url: http://ollama:11434/api/generate
+Traceback (most recent call last):
+  File "/app/llm_utils.py", line 34, in ask_llm
+    resp.raise_for_status()
+  File "/usr/local/lib/python3.11/site-packages/requests/models.py", line 1026, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 404 Client Error: Not Found for url: http://ollama:11434/api/generate
+2025-09-19 08:59:57,109 INFO llm_utils LLM request start | model=llama3.2:3b | prompt_chars=758
+2025-09-19 08:59:57,113 ERROR llm_utils LLM request failed: 404 Client Error: Not Found for url: http://ollama:11434/api/generate
+Traceback (most recent call last):
+  File "/app/llm_utils.py", line 52, in ask_llm
+    resp.raise_for_status()
+  File "/usr/local/lib/python3.11/site-packages/requests/models.py", line 1026, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 404 Client Error: Not Found for url: http://ollama:11434/api/chat
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/app/llm_utils.py", line 60, in ask_llm
+    resp.raise_for_status()
+  File "/usr/local/lib/python3.11/site-packages/requests/models.py", line 1026, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 404 Client Error: Not Found for url: http://ollama:11434/api/generate
+2025-09-19 08:59:57,113 INFO llm_utils LLM retry with higher num_predict=256
+2025-09-19 08:59:57,114 INFO llm_utils LLM request start | model=llama3.2:3b | prompt_chars=758
+2025-09-19 08:59:57,116 ERROR llm_utils LLM request failed: 404 Client Error: Not Found for url: http://ollama:11434/api/generate
+Traceback (most recent call last):
+  File "/app/llm_utils.py", line 52, in ask_llm
+    resp.raise_for_status()
+  File "/usr/local/lib/python3.11/site-packages/requests/models.py", line 1026, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 404 Client Error: Not Found for url: http://ollama:11434/api/chat
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/app/llm_utils.py", line 60, in ask_llm
+    resp.raise_for_status()
+  File "/usr/local/lib/python3.11/site-packages/requests/models.py", line 1026, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 404 Client Error: Not Found for url: http://ollama:11434/api/generate
+2025-09-19 09:02:23,047 INFO llm_utils LLM request start | model=llama3.2:3b | prompt_chars=758
+2025-09-19 09:03:53,133 ERROR llm_utils LLM request timed out | model=llama3.2:3b | timeout_s=90.0
+2025-09-19 09:03:53,142 INFO llm_utils LLM retry with higher num_predict=256
+2025-09-19 09:03:53,160 INFO llm_utils LLM request start | model=llama3.2:3b | prompt_chars=758
+2025-09-19 09:05:23,175 ERROR llm_utils LLM request timed out | model=llama3.2:3b | timeout_s=90.0
+2025-09-19 09:08:42,463 INFO llm_utils LLM request start | model=phi3:mini | prompt_chars=758
+2025-09-19 09:08:42,466 ERROR llm_utils LLM request failed: 404 Client Error: Not Found for url: http://ollama:11434/api/generate
+Traceback (most recent call last):
+  File "/app/llm_utils.py", line 52, in ask_llm
+    resp.raise_for_status()
+  File "/usr/local/lib/python3.11/site-packages/requests/models.py", line 1026, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 404 Client Error: Not Found for url: http://ollama:11434/api/chat
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/app/llm_utils.py", line 60, in ask_llm
+    resp.raise_for_status()
+  File "/usr/local/lib/python3.11/site-packages/requests/models.py", line 1026, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 404 Client Error: Not Found for url: http://ollama:11434/api/generate
+2025-09-19 09:08:42,467 INFO llm_utils LLM retry with higher num_predict=256
+2025-09-19 09:08:42,467 INFO llm_utils LLM request start | model=phi3:mini | prompt_chars=758
+2025-09-19 09:08:42,470 ERROR llm_utils LLM request failed: 404 Client Error: Not Found for url: http://ollama:11434/api/generate
+Traceback (most recent call last):
+  File "/app/llm_utils.py", line 52, in ask_llm
+    resp.raise_for_status()
+  File "/usr/local/lib/python3.11/site-packages/requests/models.py", line 1026, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 404 Client Error: Not Found for url: http://ollama:11434/api/chat
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/app/llm_utils.py", line 60, in ask_llm
+    resp.raise_for_status()
+  File "/usr/local/lib/python3.11/site-packages/requests/models.py", line 1026, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 404 Client Error: Not Found for url: http://ollama:11434/api/generate
+2025-09-19 09:09:25,475 INFO llm_utils LLM request start | model=phi3:mini | prompt_chars=758
+2025-09-19 09:09:25,479 ERROR llm_utils LLM request failed: 404 Client Error: Not Found for url: http://ollama:11434/api/generate
+Traceback (most recent call last):
+  File "/app/llm_utils.py", line 52, in ask_llm
+    resp.raise_for_status()
+  File "/usr/local/lib/python3.11/site-packages/requests/models.py", line 1026, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 404 Client Error: Not Found for url: http://ollama:11434/api/chat
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/app/llm_utils.py", line 60, in ask_llm
+    resp.raise_for_status()
+  File "/usr/local/lib/python3.11/site-packages/requests/models.py", line 1026, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 404 Client Error: Not Found for url: http://ollama:11434/api/generate
+2025-09-19 09:09:25,480 INFO llm_utils LLM retry with higher num_predict=256
+2025-09-19 09:09:25,480 INFO llm_utils LLM request start | model=phi3:mini | prompt_chars=758
+2025-09-19 09:09:25,483 ERROR llm_utils LLM request failed: 404 Client Error: Not Found for url: http://ollama:11434/api/generate
+Traceback (most recent call last):
+  File "/app/llm_utils.py", line 52, in ask_llm
+    resp.raise_for_status()
+  File "/usr/local/lib/python3.11/site-packages/requests/models.py", line 1026, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 404 Client Error: Not Found for url: http://ollama:11434/api/chat
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/app/llm_utils.py", line 60, in ask_llm
+    resp.raise_for_status()
+  File "/usr/local/lib/python3.11/site-packages/requests/models.py", line 1026, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 404 Client Error: Not Found for url: http://ollama:11434/api/generate
+2025-09-19 09:12:43,466 INFO llm_utils LLM request start | model=phi3:mini | prompt_chars=758
+2025-09-19 09:14:13,466 ERROR llm_utils LLM request timed out | model=phi3:mini | timeout_s=90.0
+2025-09-19 09:14:13,469 INFO llm_utils LLM retry with higher num_predict=256
+2025-09-19 09:14:13,470 INFO llm_utils LLM request start | model=phi3:mini | prompt_chars=758
+2025-09-19 09:15:43,553 ERROR llm_utils LLM request timed out | model=phi3:mini | timeout_s=90.0
+2025-09-19 09:16:19,971 INFO llm_utils LLM request start | model=phi3:mini | prompt_chars=758
+2025-09-19 09:21:19,963 ERROR llm_utils LLM request timed out | model=phi3:mini | timeout_s=300.0
+2025-09-19 09:21:19,964 INFO llm_utils LLM retry with higher num_predict=256
+2025-09-19 09:21:19,964 INFO llm_utils LLM request start | model=phi3:mini | prompt_chars=758
+2025-09-19 09:23:18,062 ERROR llm_utils LLM request failed: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.11/site-packages/urllib3/connectionpool.py", line 787, in urlopen
+    response = self._make_request(
+               ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/urllib3/connectionpool.py", line 534, in _make_request
+    response = conn.getresponse()
+               ^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/urllib3/connection.py", line 565, in getresponse
+    httplib_response = super().getresponse()
+                       ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/http/client.py", line 1395, in getresponse
+    response.begin()
+  File "/usr/local/lib/python3.11/http/client.py", line 325, in begin
+    version, status, reason = self._read_status()
+                              ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/http/client.py", line 294, in _read_status
+    raise RemoteDisconnected("Remote end closed connection without"
+http.client.RemoteDisconnected: Remote end closed connection without response
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.11/site-packages/requests/adapters.py", line 644, in send
+    resp = conn.urlopen(
+           ^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/urllib3/connectionpool.py", line 841, in urlopen
+    retries = retries.increment(
+              ^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/urllib3/util/retry.py", line 474, in increment
+    raise reraise(type(error), error, _stacktrace)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/urllib3/util/util.py", line 38, in reraise
+    raise value.with_traceback(tb)
+  File "/usr/local/lib/python3.11/site-packages/urllib3/connectionpool.py", line 787, in urlopen
+    response = self._make_request(
+               ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/urllib3/connectionpool.py", line 534, in _make_request
+    response = conn.getresponse()
+               ^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/urllib3/connection.py", line 565, in getresponse
+    httplib_response = super().getresponse()
+                       ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/http/client.py", line 1395, in getresponse
+    response.begin()
+  File "/usr/local/lib/python3.11/http/client.py", line 325, in begin
+    version, status, reason = self._read_status()
+                              ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/http/client.py", line 294, in _read_status
+    raise RemoteDisconnected("Remote end closed connection without"
+urllib3.exceptions.ProtocolError: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/app/llm_utils.py", line 51, in ask_llm
+    resp = _post_json(chat_url, chat_payload)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/llm_utils.py", line 17, in _post_json
+    return requests.post(url, json=payload, timeout=TIMEOUT)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/requests/api.py", line 115, in post
+    return request("post", url, data=data, json=json, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/requests/api.py", line 59, in request
+    return session.request(method=method, url=url, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/requests/sessions.py", line 589, in request
+    resp = self.send(prep, **send_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/requests/sessions.py", line 703, in send
+    r = adapter.send(request, **kwargs)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/requests/adapters.py", line 659, in send
+    raise ConnectionError(err, request=request)
+requests.exceptions.ConnectionError: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+2025-09-19 09:30:24,931 INFO llm_utils LLM request start | model=phi3:mini | prompt_chars=758
+2025-09-19 09:30:27,589 WARNING llm_utils LLM JSON parse failed; returning raw response
+2025-09-19 09:30:27,592 INFO llm_utils LLM request done | model=phi3:mini | latency_ms=1758274227592
+2025-09-19 09:30:27,593 INFO llm_utils LLM retry with higher num_predict=256
+2025-09-19 09:30:27,593 INFO llm_utils LLM request start | model=phi3:mini | prompt_chars=758
+2025-09-19 09:30:29,063 INFO llm_utils LLM request done | model=phi3:mini | latency_ms=1469
+2025-09-19 09:30:49,029 INFO llm_utils LLM request start | model=phi3:mini | prompt_chars=758
+2025-09-19 09:30:50,596 WARNING llm_utils LLM JSON parse failed; returning raw response
+2025-09-19 09:30:50,600 INFO llm_utils LLM request done | model=phi3:mini | latency_ms=1758274250600
+2025-09-19 09:30:50,601 INFO llm_utils LLM retry with higher num_predict=256
+2025-09-19 09:30:50,603 INFO llm_utils LLM request start | model=phi3:mini | prompt_chars=758
+2025-09-19 09:30:52,074 INFO llm_utils LLM request done | model=phi3:mini | latency_ms=1470
+2025-09-19 09:36:31,021 INFO llm_utils LLM request start | model=phi3:mini | prompt_chars=758
+2025-09-19 09:36:33,588 WARNING llm_utils LLM JSON parse failed; returning raw response
+2025-09-19 09:36:33,590 INFO llm_utils LLM request done | model=phi3:mini | latency_ms=1758274593590
+2025-09-19 09:36:33,591 INFO llm_utils LLM retry with higher num_predict=256
+2025-09-19 09:36:33,591 INFO llm_utils LLM request start | model=phi3:mini | prompt_chars=758
+2025-09-19 09:36:35,052 INFO llm_utils LLM request done | model=phi3:mini | latency_ms=1461
+2025-09-19 09:52:33,308 INFO llm_utils LLM request start | model=phi3:mini | prompt_chars=758
+2025-09-19 09:52:35,851 WARNING llm_utils LLM JSON parse failed; returning raw response
+2025-09-19 09:52:35,852 INFO llm_utils LLM request done | model=phi3:mini | latency_ms=1758275555852
+2025-09-19 09:52:35,853 INFO llm_utils LLM retry with higher num_predict=256
+2025-09-19 09:52:35,853 INFO llm_utils LLM request start | model=phi3:mini | prompt_chars=758
+2025-09-19 09:52:37,313 INFO llm_utils LLM request done | model=phi3:mini | latency_ms=1460
